@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 360px;
+            text-align: center;
+            border: 3px solid #6c5ce7; 
+        }
+
+        .user-icon-container {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #a29bfe;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px auto;
+        }
+
+        .user-icon-container svg {
+            width: 45px;
+            height: 45px;
+            color: #6c5ce7;
+        }
+
+        h2 {
+            color: #4c3b99;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"], 
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6c5ce7;
+        }
+
+        .stay-logged {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login {
+            background-color: #7d5fff;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background-color: #6c5ce7;
+        }
+
+        .btn-cancel {
+            background-color: white;
+            color: #888;
+            border: 1px solid #ddd;
+        }
+
+        .btn-cancel:hover {
+            background-color: #f8f8f8;
+        }
+
+        .forgot-link {
+            display: block;
+            margin-top: 20px;
+            color: #7d5fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="user-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+                <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            </svg>
+        </div>
+
+        <h2>Login</h2>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="usernameField" placeholder="Enter username">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="passwordField" placeholder="Enter password">
+        </div>
+
+        <div class="stay-logged">
+            <input type="checkbox" id="check">
+            <label for="check">Stay logged in</label>
+        </div>
+
+        <div class="button-row">
+            <button class="btn-login" onclick="handleLogin()">Login</button>
+            <button class="btn-cancel" onclick="resetForm()">Cancel</button>
+        </div>
+
+        <a href="#" class="forgot-link">Forgot username / password?</a>
+    </div>
+
+    <script>
+        function handleLogin() {
+            var u = document.getElementById("usernameField").value;
+            var p = document.getElementById("passwordField").value;
+
+            var validUsers = ["admin", "student", "user01"];
+            var isUserValid = false;
+
+            for (var i = 0; i < validUsers.length; i++) {
+                if (u === validUsers[i]) {
+                    isUserValid = true;
+                    break; 
+                }
+            }
+
+            if (u === "" || p === "") {
+                window.alert("Wait! Both fields are required.");
+            } 
+            else if (isUserValid && p === "pass123") {
+                window.alert("Success! Welcome, " + u + ".");
+            } 
+            else {
+                window.alert("Access Denied. Incorrect username or password.");
+            }
+        }
+
+        function resetForm() {
+            document.getElementById("usernameField").value = "";
+            document.getElementById("passwordField").value = "";
+        }
+    </script>
+
+</body>
+</html>
